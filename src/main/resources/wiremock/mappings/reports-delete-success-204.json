@@ -1,0 +1,9 @@
+{
+  "request": {
+    "method": "DELETE",
+    "url": "/api/dmarc/reports/123"
+  },
+  "response": {
+    "status": 204
+  }
+}

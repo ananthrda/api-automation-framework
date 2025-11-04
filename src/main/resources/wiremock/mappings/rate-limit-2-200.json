@@ -1,0 +1,16 @@
+{
+  "scenarioName": "rate-limit-scenario",
+  "requiredScenarioState": "After 1 Request",
+  "newScenarioState": "After 2 Requests",
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/dmarc/reports/rate-limit-test"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{ \"message\": \"Request succeeded\" }"
+  }
+}

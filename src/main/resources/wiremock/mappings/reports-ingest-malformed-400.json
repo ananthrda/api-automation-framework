@@ -1,0 +1,13 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "url": "/api/dmarc/reports",
+    "bodyPatterns": [{ "matches": ".*invalid-json.*" }]
+  },
+  "response": {
+    "status": 400,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{\"error\": \"Malformed JSON\"}"
+  }
+}

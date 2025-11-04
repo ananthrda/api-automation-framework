@@ -1,0 +1,9 @@
+{
+  "page": 2,
+  "limit": 2,
+  "total": 4,
+  "reports": [
+    { "domain": "example3.com", "dmarcPass": 90, "totalEmails": 400 },
+    { "domain": "example4.com", "dmarcPass": 93, "totalEmails": 350 }
+  ]
+}

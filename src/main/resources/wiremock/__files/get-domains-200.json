@@ -1,0 +1,6 @@
+{
+  "data": [
+    { "domain": "example.com", "status": "active" },
+    { "domain": "testdomain.com", "status": "inactive" }
+  ]
+}

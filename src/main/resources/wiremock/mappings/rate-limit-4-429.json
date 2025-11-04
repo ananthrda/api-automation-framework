@@ -1,0 +1,16 @@
+{
+  "scenarioName": "rate-limit-scenario",
+  "requiredScenarioState": "RateLimitExceeded",
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/dmarc/reports/rate-limit-test"
+  },
+  "response": {
+    "status": 429,
+    "headers": {
+      "Content-Type": "application/json",
+      "Retry-After": "5"
+    },
+    "body": "{ \"error\": \"Rate limit exceeded\" }"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "url": "/api/dmarc/reports",
+    "headers": {
+      "Idempotency-Key": { "equalTo": "idem-key-1" }
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{ \"id\": 5001, \"message\": \"Report created (idempotent)\" }"
+  }
+}

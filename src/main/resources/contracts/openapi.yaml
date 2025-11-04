@@ -1,0 +1,57 @@
+openapi: 3.0.3
+info:
+  title: Mimecast API
+  version: 1.0.0
+  description: OpenAPI specification for testing Mimecast DMARC-related APIs (ingestion, metadata, and reporting).
+
+servers:
+  - url: https://api.services.mimecast.com
+    description: Global Mimecast API server
+
+paths:
+  /api/dmarc/domains/get-domains:
+    get:
+      summary: Get list of domains under DMARC monitoring
+      responses:
+        "200":
+          description: Successful response with domain list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        domain:
+                          type: string
+                        status:
+                          type: string
+        "401":
+          description: Unauthorized - invalid credentials
+        "500":
+          description: Internal server error
+
+  /api/dmarc/reports/get-reports:
+    get:
+      summary: Fetch DMARC aggregate reports
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Successful paginated report data
+        "400":
+          description: Bad request - invalid parameters
+        "429":
+          description: Too many requests (rate limit exceeded)
+        "500":
+          description: Internal server error
